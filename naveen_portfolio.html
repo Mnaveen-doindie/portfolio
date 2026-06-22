@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naveen Mardapu - Java Backend Developer Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      color: #1a1a1a;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .hero .title {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .hero .contact {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .hero a {
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .hero a:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .nav-tabs {
+      display: flex;
+      border-bottom: 2px solid #eee;
+      overflow-x: auto;
+    }
+
+    .nav-tabs button {
+      flex: 1;
+      padding: 1.2rem 1.5rem;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #666;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    .nav-tabs button.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+
+    .nav-tabs button:hover:not(.active) {
+      color: #333;
+    }
+
+    .content {
+      padding: 2rem;
+      min-height: 500px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .project-card {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+      transform: translateX(5px);
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #333;
+    }
+
+    .project-card .icon {
+      font-size: 1.5rem;
+      color: #667eea;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-tag {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.85rem;
+      color: #667eea;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .tech-tag:hover {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-box {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      border-top: 3px solid #667eea;
+      transition: all 0.3s;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+    }
+
+    .skill-box .category {
+      font-size: 0.8rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .skill-box .items {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .achievement-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+      transition: all 0.3s;
+    }
+
+    .achievement-item:hover {
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .achievement-item .icon {
+      flex-shrink: 0;
+      font-size: 2rem;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #667eea;
+      color: white;
+      border-radius: 50%;
+    }
+
+    .achievement-item .text h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      color: #333;
+    }
+
+    .achievement-item .text p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .about-section {
+      line-height: 1.9;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .about-section p {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-section strong {
+      color: #333;
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+      border-top: 2px solid #eee;
+      padding-top: 1.5rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 2rem;
+      text-align: center;
+      color: #999;
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .nav-tabs {
+        overflow-x: auto;
+      }
+
+      .nav-tabs button {
+        padding: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+
+      .hero .contact {
+        gap: 0.75rem;
+      }
+
+      .hero a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Naveen Mardapu</h1>
+      <div class="title">Java Backend Developer | Spring Boot | Full-Stack Engineer</div>
+      <div class="contact">
+        <a href="tel:+918297701791">
+          <i class="fas fa-phone"></i> +91-8297701791
+        </a>
+        <a href="mailto:naveenmardapu@gmail.com">
+          <i class="fas fa-envelope"></i> Email
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab(event, 'projects')">
+        <i class="fas fa-code"></i> Projects
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'skills')">
+        <i class="fas fa-toolbox"></i> Skills
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'achievements')">
+        <i class="fas fa-trophy"></i> Achievements
+      </button>
+      <button class="tab-btn" onclick="switchTab(event, 'about')">
+        <i class="fas fa-user"></i> About
+      </button>
+    </div>
+
+    <div class="content">
+      <!-- Projects Section -->
+      <div id="projects" class="section active">
+        <div class="project-card">
+          <h3><i class="fas fa-shopping-cart icon"></i> Shopme E-Commerce Platform</h3>
+          <p>Full-stack e-commerce application with 15+ RESTful APIs for product, cart, and order management. Reduced API response time by 35% through optimized queries and efficient architecture.</p>
+          <div class="tech">
+            <span class="tech-tag">Spring Boot</span>
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">JWT Authentication</span>
+            <span class="tech-tag">Spring Security</span>
+            <span class="tech-tag">CI/CD</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3><i class="fas fa-book icon"></i> Library Management System</h3>
+          <p>Backend application managing 1,000+ book records and 300+ users with role-based access control. Achieved 80%+ code coverage with comprehensive JUnit and Mockito testing. Optimized SQL queries reducing data retrieval time by 40%.</p>
+          <div class="tech">
+            <span class="tech-tag">Java 8</span>
+            <span class="tech-tag">Spring Data JPA</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">JUnit</span>
+            <span class="tech-tag">Mockito</span>
+            <span class="tech-tag">Clean OOP</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3><i class="fas fa-comments icon"></i> JavaChat Messenger</h3>
+          <p>Real-time multi-user chat application supporting 50+ concurrent users with 99% uptime under full load. Built with socket programming and multithreading. Reduced user onboarding time by 25% through microservices architecture.</p>
+          <div class="tech">
+            <span class="tech-tag">Java Sockets</span>
+            <span class="tech-tag">Multithreading</span>
+            <span class="tech-tag">Java Swing</span>
+            <span class="tech-tag">Microservices</span>
+            <span class="tech-tag">OpenAPI/Swagger</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Section -->
+      <div id="skills" class="section">
+        <div class="skills-grid">
+          <div class="skill-box">
+            <div class="category">Languages</div>
+            <div class="items">Java 8+<br>Python<br>JavaScript<br>SQL</div>
+          </div>
+          <div class="skill-box">
+            <div class="category">Frameworks</div>
+            <div class="items">Spring Boot<br>Spring Security<br>Spring Data JPA<br>Hibernate</div>
+          </div>
+          <div class="skill-box">
+            <div class="category">Databases</div>
+            <div class="items">MySQL<br>JDBC<br>Query Optimization<br>ORM</div>
+          </div>
+          <div class="skill-box">
+            <div class="category">APIs & Web</div>
+            <div class="items">REST APIs<br>Microservices<br>JSON<br>React.js</div>
+          </div>
+          <div class="skill-box">
+            <div class="category">Testing</div>
+            <div class="items">JUnit<br>Mockito<br>API Testing<br>Agile/Scrum</div>
+          </div>
+          <div class="skill-box">
+            <div class="category">Tools & DevOps</div>
+            <div class="items">Git/GitHub<br>Maven<br>Postman<br>IntelliJ IDEA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements Section -->
+      <div id="achievements" class="section">
+        <div class="achievement-item">
+          <div class="icon">⭐</div>
+          <div class="text">
+            <h4>HackerRank 5-Star Rating</h4>
+            <p>Top 5% globally in SQL and Python. Solved 300+ coding and algorithm problems across LeetCode and HackerRank platforms.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item">
+          <div class="icon">🏆</div>
+          <div class="text">
+            <h4>Runner-Up, Pradyog'24 Hackathon</h4>
+            <p>Competed against 100+ teams in a national-level programming competition, demonstrating strong problem-solving abilities.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item">
+          <div class="icon">🎯</div>
+          <div class="text">
+            <h4>Flipkart Grid 6.0 Qualification</h4>
+            <p>Qualified for Round 2 as part of "Crowdstrikers" team—ranked in top 15% among 50,000+ registered teams.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item">
+          <div class="icon">📜</div>
+          <div class="text">
+            <h4>Multiple Professional Certifications</h4>
+            <p>HackerRank Java, HackerRank SQL Advanced, Google Cloud Generative AI, Spring Boot, Accenture Technology Consulting.</p>
+          </div>
+        </div>
+
+        <div class="achievement-item">
+          <div class="icon">👥</div>
+          <div class="text">
+            <h4>Leadership & Organization</h4>
+            <p>Technical Head of Team Eco-Riders (10-member team). Event Management Head organizing 200+ participant technical events.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div id="about" class="section">
+        <div class="about-section">
+          <p>
+            <strong>B.Tech in Electronics & Communication Engineering</strong><br>
+            National Institute of Technology (NIT), Jamshedpur | 2021–2025<br>
+            <strong>CGPA: 6.4</strong>
+          </p>
+
+          <p>
+            Java backend developer with hands-on experience building scalable full-stack applications. Strong expertise in Spring Boot, REST APIs, database design, and clean code practices. Proficient in Object-Oriented Programming, Data Structures & Algorithms, and agile methodologies.
+          </p>
+
+          <p>
+            Passionate about solving complex problems through elegant, maintainable code. Experienced in leading technical teams and organizing events. Continuously learning new technologies and best practices in software development.
+          </p>
+
+          <p>
+            <strong>Looking for opportunities</strong> to contribute to innovative projects while growing as a software engineer. Available to relocate and ready to make an immediate impact.
+          </p>
+
+          <div class="social-links">
+            <a href="https://linkedin.com/in/naveenmardapu" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer">
+              <i class="fas fa-code"></i> LeetCode
+            </a>
+            <a href="https://hackerrank.com" target="_blank" rel="noopener noreferrer">
+              <i class="fas fa-star"></i> HackerRank
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Portfolio © 2025 Naveen Mardapu | Crafted with <i class="fas fa-heart" style="color: #667eea;"></i> for opportunities</p>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(event, tabName) {
+      const sections = document.querySelectorAll('.section');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      sections.forEach(section => section.classList.remove('active'));
+      buttons.forEach(button => button.classList.remove('active'));
+
+      document.getElementById(tabName).classList.add('active');
+      event.target.closest('.tab-btn').classList.add('active');
+    }
+  </script>
+</body>
+</html>
